@@ -1,0 +1,269 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background-color: #121212;
+  color: #e0e0e0;
+  font-family: 'Inter', sans-serif;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  color: #bb86fc;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.emit-btn {
+  background-color: #03dac6;
+  color: #000;
+  font-weight: bold;
+}
+
+.clear-btn {
+  background-color: #cf6679;
+  color: #000;
+  font-weight: bold;
+}
+
+.stream-label {
+    width: 100%;
+    text-align: left;
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stream-container {
+  position: relative;
+  width: 100%;
+  height: 100px; /* Reduced height to fit two */
+  display: flex;
+  align-items: center;
+  overflow: visible; /* Show falling items outside container */
+  border-bottom: none;
+  margin-bottom: 1rem;
+}
+
+.second-stream .stream-line {
+    background-color: #444;
+    border-style: dashed;
+}
+
+.second-stream {
+    overflow: hidden; /* Keep second stream contained */
+}
+
+.stream-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #333;
+  z-index: 0;
+}
+
+.stream-item {
+  width: 40px; /* Slightly smaller items */
+  height: 40px;
+  border-radius: 50%;
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+  z-index: 1;
+}
+
+.stream-item-1 {
+  background-color: #bb86fc;
+  animation-name: moveAndDisappear;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.stream-item-2 {
+  background-color: #03dac6;
+  animation-name: moveAndDisappear;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.stream-item-3 {
+  background-color: #ffb74d; /* Orange for falling */
+  animation-name: fallOff;
+  animation-timing-function: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  animation-fill-mode: forwards;
+  left: calc(100% + 2rem); /* Start off the end of the line */
+}
+
+.stream-item-4 {
+  background-color: #ffb74d; /* Keep orange */
+  animation-name: moveRightToLeft;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes moveAndDisappear {
+  0% {
+    left: 0;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  5% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  95% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    left: calc(100% + 2rem);
+    opacity: 1; /* Keep visible at end */
+    transform: scale(1); /* Keep full size */
+  }
+}
+
+@keyframes moveRightToLeft {
+  0% {
+    left: calc(100% + 2rem);
+    opacity: 1;
+    transform: scale(1);
+  }
+  95% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    left: 0%;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes fallOff {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--fall-distance), 300px) scale(1); /* Land on row 3 */
+    opacity: 1; /* Don't disappear */
+  }
+}
+
+/* Toggle Switch */
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    align-self: flex-end; /* Align to the right side of the first stream */
+    margin-right: -10px; /* Slight optical adjustment */
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #03dac6;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #03dac6;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.sum-display {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #03dac6;
+    margin-top: 2rem;
+}
+
+.vertical-label-stream-3 {
+    position: absolute;
+    right: -8rem; /* Position to the right of the container */
+    top: 120px; /* Start below the first stream */
+    transform: rotate(90deg);
+    transform-origin: left top;
+    color: #888;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}

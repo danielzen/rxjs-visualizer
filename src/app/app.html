@@ -1,0 +1,65 @@
+<main class="main">
+  <h1>RxJS Visualizer</h1>
+  <div class="controls">
+    <button (click)="emitValue()" class="emit-btn">Emit Value (next)</button>
+    <button (click)="clear()" class="clear-btn">Clear</button>
+  </div>
+
+  <div class="toggle-container">
+    <label class="switch">
+      <input type="checkbox" [(ngModel)]="passToStream2">
+      <span class="slider round"></span>
+    </label>
+    <span>Pass to Stream 2</span>
+  </div>
+
+  <div class="stream-label">Stream 1</div>
+  <div class="stream-container">
+    <div class="stream-line"></div>
+    @for (item of firstItems(); track item.timestamp) {
+      <div class="stream-item stream-item-1" [style.animation-duration]="stream1Speed() + 'ms'">
+        {{ item.randomVal }}
+      </div>
+    }
+    <!-- Falling Items Rendered *at the end* of stream 1 conceptually -->
+    @for (item of fallingItems(); track item.timestamp) {
+      <div 
+        class="stream-item stream-item-3" 
+        [style.animation-duration]="stream3Speed() + 'ms'"
+        [style.--fall-distance]="(95 * stream3Speed() / stream1Speed()) + '%'"
+      >
+        {{ item.randomVal }}
+      </div>
+    }
+    
+    <!-- Vertical Label for Stream 3 -->
+    <div class="vertical-label-stream-3">Stream 3</div>
+  </div>
+
+  <div class="stream-label">Stream 2</div>
+  <div class="stream-container second-stream">
+    <div class="stream-line"></div>
+    @for (item of secondItems(); track item.timestamp) {
+      <div class="stream-item stream-item-2" [style.animation-duration]="stream2Speed() + 'ms'">
+        {{ item.randomVal }}
+      </div>
+    }
+  </div>
+  
+  <div class="sum-display">
+    Sum: {{ sum() }}
+  </div>
+
+  <div class="stream-label" style="text-align: right;">Stream 4</div>
+  <div class="stream-container fourth-stream">
+      <div class="stream-line"></div>
+      @for (item of fourthItems(); track item.timestamp) {
+        <div class="stream-item stream-item-4" [style.animation-duration]="stream4Speed() + 'ms'">
+          {{ item.randomVal }}
+        </div>
+      }
+  </div>
+  
+</main>
+
+
